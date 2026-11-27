@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SayItBetter settings</title>
+<link rel="icon" href="../icons/icon32.png">
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><img class="logo" src="../icons/logo.png" alt="SayItBetter" width="900" height="243"></div>
+    <nav aria-label="Settings sections" id="nav">
+      <button data-tab="general" aria-current="page">General</button>
+      <button data-tab="library">Snippets &amp; Templates</button>
+      <button data-tab="addons">Add-ons</button>
+      <button data-tab="provider">AI Provider</button>
+      <button data-tab="writing">Writing Preferences</button>
+      <button data-tab="appearance">Appearance</button>
+      <button data-tab="privacy">Privacy</button>
+      <button data-tab="about">About</button>
+    </nav>
+    <div class="saved" id="saved" role="status" aria-live="polite"></div>
+  </aside>
+
+  <main class="main">
+    <section id="tab-general" class="panel">
+      <h1>General</h1>
+      <p class="lead">Write naturally. Sound professionally.</p>
+      <div class="status-card"><span class="dot" id="gDot"></span><span id="gStatus">Checking…</span><button class="btn" id="gGo">AI Provider settings</button></div>
+      <div class="rows">
+        <label class="row"><span><b>Floating assistant</b><small>Show the “Polish email” button in compose windows of every enabled add-on (Gmail and more).</small></span><span class="switch"><input type="checkbox" role="switch" data-key="floatingEnabled"><i></i></span></label>
+        <label class="row"><span><b>Keyboard shortcut</b><small>Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> inside a draft to polish it.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="shortcuts"><i></i></span></label>
+        <label class="row"><span><b>Quick actions on selected text</b><small>Select text in a draft to fix, shorten, expand or change just that part.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="quickActions"><i></i></span></label>
+        <label class="row"><span><b>Preview before replacing</b><small>Review the rewritten email and choose whether to use it.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="previewBeforeReplace"><i></i></span></label>
+      </div>
+    </section>
+
+    <section id="tab-library" class="panel" hidden>
+      <h1>Snippets &amp; Templates</h1>
+      <p class="lead">Reusable text you can insert into any email from the ⌃ menu in compose.</p>
+
+      <form id="libForm" class="lib-form" hidden novalidate>
+        <h2 id="libFormTitle">New snippet</h2>
+        <div class="field"><label for="libName">Name</label>
+          <input id="libName" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Polite closing"></div>
+        <div class="field" id="libKindWrap"><label for="libKind">Type</label>
+          <select id="libKind"><option value="snippet">Snippet (inserted at your cursor)</option><option value="signature">Signature / sign-off (added at the end of your text)</option></select></div>
+        <div class="field"><label for="libText">Text</label>
+          <textarea id="libText" rows="6" maxlength="1500" placeholder=""></textarea>
+          <small id="libVarHint" hidden>Add variables in curly braces: <button type="button" class="vchip" data-var="name">{name}</button> <button type="button" class="vchip" data-var="date">{date}</button> <button type="button" class="vchip" data-var="time">{time}</button> <button type="button" class="vchip" data-var="weekday">{weekday}</button> <button type="button" class="vchip" data-var="tomorrow">{tomorrow}</button>. Dates and times fill in automatically; anything else (like {name} or {company}) is asked for when you insert the template.</small></div>
+        <div class="d-err" id="libErr" role="alert"></div>
+        <div class="row-actions"><button type="submit" class="btn primary" id="libSave">Save</button><button type="button" class="btn" id="libCancel">Cancel</button></div>
+      </form>
+
+      <div class="lib-sec">
+        <div class="lib-head"><h2>Snippets &amp; signatures</h2><button type="button" class="btn" data-new="snippet">+ New snippet</button></div>
+        <div class="lib-list" id="listSnippet"></div>
+      </div>
+      <div class="lib-sec">
+        <div class="lib-head"><h2>Templates</h2><button type="button" class="btn" data-new="template">+ New template</button></div>
+        <div class="lib-list" id="listTemplate"></div>
+      </div>
+      <p class="mp-foot">Up to 25 of each. They sync with your Chrome profile and never go through the AI unless you ask for a rewrite.</p>
+      <div class="row-actions"><button type="button" class="btn" id="libExamples">Add examples</button></div>
+    </section>
+
+    <section id="tab-addons" class="panel" hidden>
+      <div id="mpList">
+        <h1>Add-on Marketplace</h1>
+        <p class="lead" id="mpLead">Use SayItBetter on more mail websites.</p>
+        <div class="mp-tools">
+          <input id="mpSearch" type="search" placeholder="Search add-ons" aria-label="Search add-ons" autocomplete="off">
+          <div class="chips" role="group" aria-label="Filter add-ons">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="on" aria-pressed="false">Enabled</button>
+            <button class="chip" type="button" data-filter="off" aria-pressed="false">Not enabled</button>
+          </div>
+        </div>
+        <div class="grid" id="mpGrid"></div>
+        <p class="mp-empty" id="mpEmpty" hidden>No add-ons match your search.</p>
+        <p class="mp-foot">Each add-on runs only on its own website, and Chrome asks for your permission before it starts. Turning an add-on off removes that access.</p>
+      </div>
+      <div id="mpDetail" hidden></div>
+    </section>
+
+    <section id="tab-provider" class="panel" hidden>
+      <h1>AI Provider</h1>
+      <p class="lead">SayItBetter uses your own Groq API key. <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Get a Groq API key</a></p>
+      <div class="field">
+        <label for="apiKey">Groq API key</label>
+        <div class="keyrow">
+          <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_…">
+          <button class="btn" id="reveal" type="button" aria-pressed="false">Show</button>
+        </div>
+        <small id="keyNote">Stored locally in this browser (chrome.storage.local). It is sent only to Groq, from the extension’s background process.</small>
+      </div>
+      <div class="field">
+        <label for="model">Model</label>
+        <div class="keyrow">
+          <select id="model"></select>
+          <button class="btn" id="refresh" type="button">Refresh list</button>
+        </div>
+        <small id="modelNote">Models are loaded from Groq when you test your connection or refresh.</small>
+      </div>
+      <div class="status-card"><span class="dot" id="pDot"></span><span id="pStatus">Not tested</span></div>
+      <div class="actions">
+        <button class="btn primary" id="save" type="button">Save settings</button>
+        <button class="btn" id="test" type="button">Test connection</button>
+        <button class="btn danger" id="remove" type="button">Remove API key</button>
+      </div>
+    </section>
+
+    <section id="tab-writing" class="panel" hidden>
+      <h1>Writing Preferences</h1>
+      <p class="lead">These settings shape every rewrite.</p>
+      <div class="field"><label for="tone">Default tone</label>
+        <select id="tone" data-key="tone">
+          <option value="professional">Professional</option><option value="friendly">Friendly</option><option value="academic">Academic</option>
+          <option value="concise">Concise</option><option value="polite">Polite</option><option value="neutral">Neutral</option>
+        </select></div>
+      <div class="field"><label for="replyLength">Default reply length</label>
+        <select id="replyLength" data-key="replyLength">
+          <option value="short">Short</option><option value="normal">Normal</option><option value="detailed">Detailed</option>
+        </select>
+        <small>Used by the Reply button. You can also switch it per reply.</small></div>
+      <div class="field"><label for="outputLanguage">Output language</label>
+        <select id="outputLanguage" data-key="outputLanguage"></select>
+        <small>“Same as my draft” keeps your language. Choosing a language rewrites, and translates if needed, every email into it.</small></div>
+      <div class="field"><label for="customInstructions">Custom instructions</label>
+        <textarea id="customInstructions" data-key="customInstructions" rows="4" maxlength="600" placeholder="e.g. Use British spelling. Sign off with “Kind regards, Priya”. Never use exclamation marks."></textarea>
+        <small>Added to every rewrite and reply. Up to 600 characters. Don’t put passwords or secrets here — they are sent to Groq with each request.</small></div>
+      <div class="rows">
+        <label class="row"><span><b>Preserve email length</b><small>Keep the rewrite close to the length of your draft.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="preserveLength"><i></i></span></label>
+        <label class="row"><span><b>Prefer concise writing</b><small>Trim redundancy and filler.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="concise"><i></i></span></label>
+        <label class="row"><span><b>Add greeting when appropriate</b><small>Adds one only if your draft has none.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="addGreeting"><i></i></span></label>
+        <label class="row"><span><b>Add sign-off when appropriate</b><small>Never invents your name.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="addSignoff"><i></i></span></label>
+        <label class="row"><span><b>Preserve formatting</b><small>Keep your paragraph breaks and lists.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="preserveFormatting"><i></i></span></label>
+        <label class="row"><span><b>Success confetti</b><small>A short celebration after a successful rewrite.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="confetti"><i></i></span></label>
+      </div>
+    </section>
+
+    <section id="tab-appearance" class="panel" hidden>
+      <h1>Appearance</h1>
+      <p class="lead">Strictly black, white and grey.</p>
+      <div class="field"><label for="buttonTheme">Gmail button style</label>
+        <select id="buttonTheme" data-key="buttonTheme"><option value="dark">Black</option><option value="light">White</option></select></div>
+      <div class="field"><label for="buttonSide">Button position</label>
+        <select id="buttonSide" data-key="buttonSide"><option value="right">Bottom right</option><option value="left">Bottom left</option></select></div>
+      <div class="field"><label for="settingsTheme">Settings theme</label>
+        <select id="settingsTheme" data-key="settingsTheme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+      <div class="rows"><label class="row"><span><b>Reduce motion</b><small>Minimal animation and no confetti. Your system setting is always respected too.</small></span><span class="switch"><input type="checkbox" role="switch" data-key="reduceMotion"><i></i></span></label></div>
+    </section>
+
+    <section id="tab-privacy" class="panel" hidden>
+      <h1>Privacy</h1>
+      <p class="lead">Your emails deserve privacy.</p>
+      <ul class="plain">
+        <li>Your draft is read and sent for rewriting <b>only when you click Polish email</b> (or use the shortcut).</li>
+        <li>SayItBetter never sends emails. Your draft is replaced only after a successful rewrite, and you can undo it.</li>
+        <li>Your draft goes <b>directly from your browser to Groq</b> using your own API key. There is no SayItBetter server in between.</li>
+        <li>Your API key is stored in <span class="mono">chrome.storage.local</span> on this device. It is never synced, logged, or shown in full again after saving.</li>
+        <li>Groq processes the text under its own terms and privacy policy. Review them before using sensitive content; SayItBetter cannot promise anything about Groq’s retention.</li>
+        <li>Add-ons for other mail sites are <b>off until you turn them on</b>. Enabling one asks Chrome for access to that site only, and turning it off gives that access back.</li>
+        <li>Snippets, signatures and templates you save are stored in your Chrome profile (synced by Chrome) and are only sent to the AI if they are part of the text you ask it to rewrite.</li>
+        <li>Preferences (tone, toggles, model) sync through your Chrome account if sync is enabled. They contain no email content.</li>
+      </ul>
+      <div class="actions"><button class="btn danger" id="reset" type="button">Erase all SayItBetter data</button></div>
+    </section>
+
+    <section id="tab-about" class="panel" hidden>
+      <h1>About</h1>
+      <p class="lead">A lightweight writing assistant for Gmail and other webmail.</p>
+      <dl class="kv"><dt>Version</dt><dd class="mono" id="ver"></dd><dt>Provider</dt><dd>Groq (bring your own key)</dd><dt>Shortcut</dt><dd class="mono">Alt + Shift + P</dd></dl>
+    </section>
+  </main>
+</div>
+<script src="../shared.js"></script>
+<script src="../addons.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

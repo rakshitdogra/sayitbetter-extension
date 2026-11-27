@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SayItBetter</title><link rel="stylesheet" href="../ui.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><img class="logo" src="../icons/logo.png" alt="SayItBetter" width="900" height="243"><span class="tag">Your words. Better written.</span></header>
+<div class="status"><span class="dot" id="dot"></span><span id="st">Checking…</span></div>
+<label class="row"><span>Floating assistant</span><span class="switch"><input type="checkbox" role="switch" data-key="floatingEnabled" aria-label="Floating assistant"><i></i></span></label>
+<label class="row"><span>Tone</span>
+  <select data-key="tone" aria-label="Default tone">
+    <option value="professional">Professional</option><option value="friendly">Friendly</option><option value="academic">Academic</option>
+    <option value="concise">Concise</option><option value="polite">Polite</option><option value="neutral">Neutral</option>
+  </select></label>
+<label class="row"><span>Language</span><select data-key="outputLanguage" id="lang" aria-label="Output language"></select></label>
+<div class="foot"><button class="btn primary" id="open">Open settings</button><a class="btn" id="mail" href="https://mail.google.com" target="_blank" rel="noopener">Open Gmail</a></div>
+<script src="../shared.js"></script><script src="popup.js"></script>
+</body></html>
